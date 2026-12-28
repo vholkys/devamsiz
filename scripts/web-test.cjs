@@ -34,9 +34,18 @@ async function run() {
     await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
     const origin = 'http://127.0.0.1:' + server.address().port;
     const errors = [];
+    const externalRequests = [];
     const context = await browser.newContext({ locale: 'tr-TR', viewport: { width: 375, height: 760 } });
     context.setDefaultTimeout(8000);
-    context.on('page', page => page.on('pageerror', e => errors.push(e.message)));
+    context.on('page', page => {
+      page.on('pageerror', e => errors.push(e.message));
+      page.on('request', req => {
+        try {
+          const reqOrigin = new URL(req.url()).origin;
+          if (reqOrigin !== origin && reqOrigin !== 'null') externalRequests.push(req.url());
+        } catch {}
+      });
+    });
     let page = await context.newPage();
     const exact = text => page.getByText(text, { exact: true });
     const see = text => exact(text).first().waitFor({ state: 'visible' });
@@ -114,8 +123,35 @@ async function run() {
       await english.getByText('Save', { exact: true }).click();
       await english.getByText(/0.5 to 999\.9/).waitFor();
       console.log('PASS: English step validation');
+      // Verify default 100% local-only mode: no cloud login UI, working privacy modal, JSON backup/restore, disabled /auth, 0 external requests
+      await page.getByRole('button', { name: 'Ayarlar' }).click();
+      assert.equal(await exact('Yedekle / Cihazlar arası eşitle').count(), 0);
+      await see('Tüm verilerin yalnızca bu cihazda saklanır; hesap yok, sunucuya veri gönderilmez.');
+      await tap('Gizlilik Politikası');
+      await see('1. Kişisel Veri Toplanmaz');
+      await page.getByRole('button', { name: 'Kapat' }).last().click();
+      const [download] = await Promise.all([
+        page.waitForEvent('download'),
+        tap('Yedek İndir (.json)'),
+      ]);
+      const backupPath = await download.path();
+      assert.ok(backupPath);
+      await see('Yedek dosyası hazırlandı.');
+      const [chooser] = await Promise.all([
+        page.waitForEvent('filechooser'),
+        tap('Yedekten Geri Yükle'),
+      ]);
+      await chooser.setFiles(backupPath);
+      await see('Yedek yüklendi (1 ders).');
+      await page.goto(origin + '/auth');
+      assert.equal(await page.locator('input').count(), 0);
+      await see('Bu sürüm yalnızca cihaz içinde çalışır. Hesap veya e-posta toplanmaz; verilerin hiçbir sunucuya gönderilmez.');
+      assert.deepEqual(externalRequests, []);
       assert.deepEqual(errors, []);
-      await require('./web-account-test.cjs')(browser, origin);
+      console.log('PASS: local-only mode (no cloud UI, 0 external requests, privacy modal, JSON backup/restore, /auth disabled)');
+      if (process.env.EXPO_PUBLIC_CLOUD_SYNC_ENABLED === 'true') {
+        await require('./web-account-test.cjs')(browser, origin);
+      }
     } catch (e) {
       console.error(errors, await page.locator('body').innerText({ timeout: 1000 }).catch(() => ''));
       throw e;

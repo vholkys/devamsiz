@@ -458,142 +458,142 @@ export function SettingsModal({
                 </>
               ) : null}
 
-              {/* Cloud Sync */}
-              <Text style={[styles.sectionLabel, { color: colors.textMuted }]}>
-                {t('settings.syncSection')}
-              </Text>
-              <View
-                style={[
-                  styles.sectionCard,
-                  {
-                    backgroundColor: colors.background,
-                    borderColor: colors.border,
-                  },
-                ]}
-              >
-                {!isConfigured ? (
-                  <Text style={[styles.mutedText, { color: colors.textMuted }]}>
-                    {t('settings.syncNotConfigured')}
+              {/* Cloud Sync (only rendered when cloud sync is explicitly enabled) */}
+              {isConfigured ? (
+                <>
+                  <Text style={[styles.sectionLabel, { color: colors.textMuted }]}>
+                    {t('settings.syncSection')}
                   </Text>
-                ) : user ? (
-                  <>
-                    <Text style={[styles.cardTitle, { color: colors.text }]}>
-                      {user.email}
-                    </Text>
-                    <View style={styles.statusRow}>
-                      <View
-                        style={[
-                          styles.statusDot,
-                          { backgroundColor: syncStatusColor },
-                        ]}
-                      />
-                      <Text
-                        style={[
-                          styles.statusText,
-                          { color: syncStatusColor },
-                        ]}
-                      >
-                        {syncStatusLabel}
-                      </Text>
-                    </View>
-                    {lastSyncedAt ? (
-                      <Text
-                        style={[
-                          styles.smallMeta,
-                          { color: colors.textSubtle, marginTop: 4 },
-                        ]}
-                      >
-                        {t('settings.syncLastSynced', {
-                          time: formatShortDateTime(lastSyncedAt),
-                        })}
-                      </Text>
-                    ) : null}
+                  <View
+                    style={[
+                      styles.sectionCard,
+                      {
+                        backgroundColor: colors.background,
+                        borderColor: colors.border,
+                      },
+                    ]}
+                  >
+                    {user ? (
+                      <>
+                        <Text style={[styles.cardTitle, { color: colors.text }]}>
+                          {user.email}
+                        </Text>
+                        <View style={styles.statusRow}>
+                          <View
+                            style={[
+                              styles.statusDot,
+                              { backgroundColor: syncStatusColor },
+                            ]}
+                          />
+                          <Text
+                            style={[
+                              styles.statusText,
+                              { color: syncStatusColor },
+                            ]}
+                          >
+                            {syncStatusLabel}
+                          </Text>
+                        </View>
+                        {lastSyncedAt ? (
+                          <Text
+                            style={[
+                              styles.smallMeta,
+                              { color: colors.textSubtle, marginTop: 4 },
+                            ]}
+                          >
+                            {t('settings.syncLastSynced', {
+                              time: formatShortDateTime(lastSyncedAt),
+                            })}
+                          </Text>
+                        ) : null}
 
-                    <View style={styles.syncActions}>
-                      <Pressable
-                        onPress={() => syncNow()}
-                        disabled={syncStatus === 'syncing'}
-                        style={[
-                          styles.secondaryBtn,
-                          {
-                            backgroundColor: colors.surfaceElevated,
-                            opacity: syncStatus === 'syncing' ? 0.6 : 1,
-                          },
-                        ]}
-                      >
-                        <Ionicons
-                          name="sync-outline"
-                          size={16}
-                          color={colors.text}
-                        />
+                        <View style={styles.syncActions}>
+                          <Pressable
+                            onPress={() => syncNow()}
+                            disabled={syncStatus === 'syncing'}
+                            style={[
+                              styles.secondaryBtn,
+                              {
+                                backgroundColor: colors.surfaceElevated,
+                                opacity: syncStatus === 'syncing' ? 0.6 : 1,
+                              },
+                            ]}
+                          >
+                            <Ionicons
+                              name="sync-outline"
+                              size={16}
+                              color={colors.text}
+                            />
+                            <Text
+                              style={[
+                                styles.secondaryBtnText,
+                                { color: colors.text },
+                              ]}
+                            >
+                              {t('actions.syncNow')}
+                            </Text>
+                          </Pressable>
+
+                          <Pressable
+                            disabled={deleting || Boolean(storageError)}
+                            onPress={() => signOut()}
+                            style={[
+                              styles.secondaryBtn,
+                              { backgroundColor: colors.surfaceElevated },
+                            ]}
+                          >
+                            <Ionicons
+                              name="log-out-outline"
+                              size={16}
+                              color={colors.text}
+                            />
+                            <Text
+                              style={[
+                                styles.secondaryBtnText,
+                                { color: colors.text },
+                              ]}
+                            >
+                              {t('actions.signOut')}
+                            </Text>
+                          </Pressable>
+                        </View>
+                      </>
+                    ) : (
+                      <>
                         <Text
+                          style={[styles.mutedText, { color: colors.textMuted }]}
+                        >
+                          {t('settings.syncLocalDesc')}
+                        </Text>
+                        <Pressable
+                          onPress={() => {
+                            onClose();
+                            onOpenAuth();
+                          }}
                           style={[
-                            styles.secondaryBtnText,
-                            { color: colors.text },
+                            styles.primaryBtn,
+                            { backgroundColor: colors.primary },
                           ]}
                         >
-                          {t('actions.syncNow')}
-                        </Text>
-                      </Pressable>
-
-                      <Pressable
-                        disabled={deleting || Boolean(storageError)}
-                        onPress={() => signOut()}
-                        style={[
-                          styles.secondaryBtn,
-                          { backgroundColor: colors.surfaceElevated },
-                        ]}
-                      >
-                        <Ionicons
-                          name="log-out-outline"
-                          size={16}
-                          color={colors.text}
-                        />
-                        <Text
-                          style={[
-                            styles.secondaryBtnText,
-                            { color: colors.text },
-                          ]}
-                        >
-                          {t('actions.signOut')}
-                        </Text>
-                      </Pressable>
-                    </View>
-                  </>
-                ) : (
-                  <>
-                    <Text
-                      style={[styles.mutedText, { color: colors.textMuted }]}
-                    >
-                      {t('settings.syncLocalDesc')}
-                    </Text>
-                    <Pressable
-                      onPress={() => {
-                        onClose();
-                        onOpenAuth();
-                      }}
-                      style={[
-                        styles.primaryBtn,
-                        { backgroundColor: colors.primary },
-                      ]}
-                    >
-                      <Ionicons
-                        name="cloud-upload-outline"
-                        size={18}
-                        color={colors.primaryText}
-                      />
-                      <Text
-                        style={[
-                          styles.primaryBtnText,
-                          { color: colors.primaryText },
-                        ]}
-                      >
-                        {t('settings.syncBackupCta')}
-                      </Text>
-                    </Pressable>
-                  </>
-                )}
-              </View>
+                          <Ionicons
+                            name="cloud-upload-outline"
+                            size={18}
+                            color={colors.primaryText}
+                          />
+                          <Text
+                            style={[
+                              styles.primaryBtnText,
+                              { color: colors.primaryText },
+                            ]}
+                          >
+                            {t('settings.syncBackupCta')}
+                          </Text>
+                        </Pressable>
+                      </>
+                    )}
+                  </View>
+                </>
+              ) : null}
 
               {/* Local JSON Backup & Restore */}
               <Text style={[styles.sectionLabel, { color: colors.textMuted }]}>
@@ -609,6 +609,14 @@ export function SettingsModal({
                 ]}
               >
                 <Text style={[styles.mutedText, { color: colors.textMuted }]}>
+                  {t('backup.localOnlyBadge')}
+                </Text>
+                <Text
+                  style={[
+                    styles.smallMeta,
+                    { color: colors.textSubtle, marginTop: 4 },
+                  ]}
+                >
                   {t('backup.description')}
                 </Text>
                 {Platform.OS === 'web' && installPrompt.isIOSWeb ? (

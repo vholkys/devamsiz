@@ -9,8 +9,9 @@ const supabaseKey =
   process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY?.trim() ||
   '';
 
+// Strict opt-in: default is 100% local-only (zero personal data collected, zero network calls).
 export const isCloudSyncEnabled =
-  process.env.EXPO_PUBLIC_CLOUD_SYNC_ENABLED?.trim().toLowerCase() !== 'false';
+  process.env.EXPO_PUBLIC_CLOUD_SYNC_ENABLED?.trim().toLowerCase() === 'true';
 
 export const isGoogleAuthEnabled =
   process.env.EXPO_PUBLIC_GOOGLE_ENABLED?.trim().toLowerCase() === 'true';

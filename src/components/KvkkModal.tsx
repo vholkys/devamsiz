@@ -19,14 +19,11 @@ interface KvkkModalProps {
 
 export function KvkkModal({ visible, onClose }: KvkkModalProps) {
   const { colors } = useTheme();
-  const contactEmail = process.env.EXPO_PUBLIC_CONTACT_EMAIL?.trim() || '';
 
   const sections = [
-    { title: t('kvkk.controllerTitle'), body: contactEmail ? `${t('kvkk.controllerBody')} (${contactEmail})` : t('kvkk.controllerBody') },
+    { title: t('kvkk.noDataTitle'), body: t('kvkk.noDataBody') },
     { title: t('kvkk.localFirstTitle'), body: t('kvkk.localFirstBody') },
-    { title: t('kvkk.dataTitle'), body: t('kvkk.dataBody') },
-    { title: t('kvkk.crossBorderTitle'), body: t('kvkk.crossBorderBody') },
-    { title: t('kvkk.rightsTitle'), body: t('kvkk.rightsBody') },
+    { title: t('kvkk.backupTitle'), body: t('kvkk.backupBody') },
     { title: t('kvkk.disclaimerTitle'), body: t('kvkk.disclaimerBody') },
   ];
 
@@ -55,6 +52,7 @@ export function KvkkModal({ visible, onClose }: KvkkModalProps) {
             </Text>
             <Pressable
               onPress={onClose}
+              accessibilityRole="button"
               accessibilityLabel={t('actions.close')}
               style={[
                 styles.closeBtn,

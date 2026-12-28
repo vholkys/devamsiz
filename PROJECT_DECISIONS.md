@@ -12,8 +12,9 @@
 >   - **Web/PWA barındırma:** **Vercel Hobby** (`$0`, `vercel.json` hazır) — GitHub'a her güncellemede otomatik yayın.
 >   - E-posta onayı canlı projede açık. Google sağlayıcısı açılıp doğrulandığında giriş düğmesi etkinleştirilir.
 >   - **Kurulum yönlendirmesi:** Yalnızca tarayıcıdan girildiğinde görünen (kurulu uygulamada gizlenen) tek seferlik kapatılabilir `"Telefona Kur"` ipucu çubuğu (`InstallHintBar`) ve Ayarlar içi PWA / Android APK kartı eklendi.
-> - **KVKK & Ücretsiz Dağıtım (5. oturum, 2026-12-28):**
->   - **KVKK (6698 + 2024 m. 9):** `EXPO_PUBLIC_CLOUD_SYNC_ENABLED` anahtarı eklendi (`false` = 0 sunucu aktarımı, 0 yurt dışı aktarım riski). Tam TR/EN aydınlatma metni (`public/privacy.html` + çevrimdışı `KvkkModal`), kayıt ekranında ayrı/boş açık rıza kutucuğu, Ayarlar ve aydınlatma metninde OBS sorumluluk reddi, [KVKK_UYUM.md](./KVKK_UYUM.md).
+> - **KVKK & Sıfır Kişisel Veri (5. & 6. oturum, 2026-12-28):**
+>   - **Veri Sorumlusu olmama kararı (EN YÜKSEK ÖNCELİK):** E-posta/hesap ve bulut eşitleme varsayılan olarak **tamamen kapalıdır** (`EXPO_PUBLIC_CLOUD_SYNC_ENABLED=false`, yalnızca `=== 'true'` ile açılır). Uygulama 0 kişisel veri toplar, 0 sunucu isteği yapar; Ayarlar'da bulut giriş bölümü gizlidir, `/auth` sadece yerel mod bilgi ekranı gösterir.
+>   - **Gizlilik metinleri & OBS sorumluluk reddi:** `public/privacy.html`, `KvkkModal` ve `SettingsModal` yalnızca yerel çalışmayı ve kişisel veri toplanmadığını beyan eder.
 >   - **Yerel `.json` Yedekleme/Geri Yükleme:** `src/utils/backup.ts` + Ayarlar UI (web dosya indir/yükle, native Paylaş/Yapıştır) + iPhone Safari 7 gün ITP uyarısı.
 >   - **Ücretsiz Android APK:** `.github/workflows/android-apk.yml` (`v*` etiketinde veya manuel `$0` APK derleme + GitHub Release). `LICENSE` geliştirici adına güncellendi.
 > **Kesin kısıt (3. karar, en yüksek öncelik): Hiçbir ücret ödenmeyecek.** Apple App Store (yıllık $99) ve Google Play (bir kerelik $25) ücretli olduğu için şimdilik **hiçbir mağazaya çıkılmıyor**. Bu kısıtla çelişen her madde geçersizdir.

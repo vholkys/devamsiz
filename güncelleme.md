@@ -1,13 +1,13 @@
 # Devamsız güncelleme planı
 
-**28 Aralık 2026 · Güvenilirlik, KVKK önlemleri, yerel JSON yedekleme ve ücretsiz APK iş akışı tamamlandı. Web paketi hazır. Canlı yayın (GitHub/Vercel) ve gerçek cihaz doğrulaması bekliyor.**
+**28 Aralık 2026 · Veri sorumlusu olmama kararı uygulandı: e-posta/bulut eşitleme varsayılan olarak tamamen kapalı (`EXPO_PUBLIC_CLOUD_SYNC_ENABLED=false`), uygulama sıfır kişisel veri toplayan tam yerel sürüm olarak hazır.**
 
-## Son eklenenler (KVKK & Ücretsiz Dağıtım)
+## Son eklenenler (Sıfır Kişisel Veri & Ücretsiz Dağıtım)
 
-- **KVKK (6698 + 2024 m. 9):** `EXPO_PUBLIC_CLOUD_SYNC_ENABLED=false` kill-switch, tam TR/EN aydınlatma metni (`public/privacy.html` + uygulama içi `KvkkModal`), kayıt ekranında ayrı/boş açık rıza kutucuğu, resmi OBS sorumluluk reddi ve [KVKK_UYUM.md](./KVKK_UYUM.md) rehberi.
+- **Tam Yerel Mod (0 Kişisel Veri / 0 Veri Sorumlusu):** `src/lib/supabase.ts` içinde bulut eşitleme `=== 'true'` şartına bağlandı; Ayarlar'dan bulut giriş bölümü gizlendi, `/auth` yalnızca yerel mod bilgi ekranı gösterir, `.env` ve `dist/` içine hiçbir Supabase adresi gömülmez.
+- **Gizlilik & Sorumluluk Reddi:** `public/privacy.html`, `KvkkModal` ve [KVKK_UYUM.md](./KVKK_UYUM.md) sıfır veri toplamaya göre güncellendi.
 - **Yerel `.json` Yedekleme/Geri Yükleme:** `src/utils/backup.ts` + birim testleri + Ayarlar içi indir/yükle ve iPhone Safari 7 gün ITP uyarısı.
-- **Ücretsiz Android APK Hattı:** `.github/workflows/android-apk.yml` (`$0` GitHub Actions derlemesi) ve güncellenmiş [DISTRIBUTION.md](./DISTRIBUTION.md) (Android APK + iOS PWA / Expo Go / AltStore karşılaştırması).
-- **Lisans & Yapılandırma:** `LICENSE` telif hakkı güncellendi, `.env.example` KVKK anahtarlarıyla güncellendi.
+- **Ücretsiz Android APK Hattı:** `.github/workflows/android-apk.yml` (`$0` GitHub Actions derlemesi) ve güncellenmiş [DISTRIBUTION.md](./DISTRIBUTION.md).
 
 ## Son doğrulama
 

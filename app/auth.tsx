@@ -228,10 +228,24 @@ export default function AuthScreen() {
             </View>
             <Text style={[styles.title, { color: colors.text }]}>{title}</Text>
             <Text style={[styles.subtitle, { color: colors.textMuted }]}>
-              {subtitle}
+              {!isConfigured ? t('auth.localOnlyNotice') : subtitle}
             </Text>
 
-            {isPasswordRecovery ? (
+            {!isConfigured ? (
+              <Pressable
+                onPress={handleBack}
+                style={[
+                  styles.submitBtn,
+                  { backgroundColor: colors.primary },
+                ]}
+              >
+                <Text
+                  style={[styles.submitText, { color: colors.primaryText }]}
+                >
+                  {t('actions.back')}
+                </Text>
+              </Pressable>
+            ) : isPasswordRecovery ? (
               <>
                 <Text style={[styles.label, { color: colors.textMuted }]}>
                   {t('auth.newPasswordLabel')}
