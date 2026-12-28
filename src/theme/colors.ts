@@ -1,0 +1,53 @@
+export const darkColors = {
+  background: '#09090B',
+  surface: '#18181B',
+  surfaceElevated: '#27272A',
+  border: '#27272A',
+  borderStrong: '#3F3F46',
+  text: '#FAFAFA',
+  textMuted: '#A1A1AA',
+  textSubtle: '#71717A',
+  primary: '#10B981',
+  primaryPressed: '#059669',
+  primaryText: '#052E16',
+  danger: '#EF4444',
+  dangerMuted: 'rgba(239, 68, 68, 0.14)',
+  overlay: 'rgba(0, 0, 0, 0.7)',
+  track: '#27272A',
+  riskBg: {
+    safe: 'rgba(16, 185, 129, 0.15)',
+    caution: 'rgba(245, 158, 11, 0.15)',
+    critical: 'rgba(239, 68, 68, 0.16)',
+    at_limit: 'rgba(220, 38, 38, 0.2)',
+    over_limit: 'rgba(153, 27, 27, 0.28)',
+  },
+  isDark: true,
+};
+
+export const lightColors: typeof darkColors = {
+  background: '#F8FAFC',
+  surface: '#FFFFFF',
+  surfaceElevated: '#F1F5F9',
+  border: '#E2E8F0',
+  borderStrong: '#CBD5E1',
+  text: '#0F172A',
+  textMuted: '#475569',
+  textSubtle: '#64748B',
+  primary: '#10B981',
+  primaryPressed: '#059669',
+  primaryText: '#FFFFFF',
+  danger: '#DC2626',
+  dangerMuted: 'rgba(220, 38, 38, 0.1)',
+  overlay: 'rgba(15, 23, 42, 0.45)',
+  track: '#E2E8F0',
+  riskBg: {
+    safe: 'rgba(16, 185, 129, 0.12)',
+    caution: 'rgba(245, 158, 11, 0.14)',
+    critical: 'rgba(239, 68, 68, 0.12)',
+    at_limit: 'rgba(220, 38, 38, 0.14)',
+    over_limit: 'rgba(153, 27, 27, 0.14)',
+  },
+  isDark: false,
+};
+
+export type AppColors = typeof darkColors;
