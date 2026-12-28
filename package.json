@@ -45,5 +45,9 @@
     "typecheck": "tsc --noEmit",
     "lint": "expo lint"
   },
+  "overrides": {
+    "react-native-worklets": "0.13.3",
+    "react-native-reanimated": "4.7.1"
+  },
   "private": true
 }
