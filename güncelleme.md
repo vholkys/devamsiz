@@ -1,6 +1,12 @@
 # Devamsız güncelleme planı
 
-**28 Aralık 2026 · Veri sorumlusu olmama kararı uygulandı: e-posta/bulut eşitleme varsayılan olarak tamamen kapalı (`EXPO_PUBLIC_CLOUD_SYNC_ENABLED=false`), uygulama sıfır kişisel veri toplayan tam yerel sürüm olarak hazır.**
+**28 Aralık 2026 · Uygulama `$0` maliyetle, sıfır kişisel veri toplayan tam yerel sürüm olarak CANLIYA ALINDI.**
+
+## Canlı Bağlantılar
+
+- **iPhone & Web (PWA):** https://devamsiz-gilt.vercel.app *(iPhone Safari → Paylaş → Ana Ekrana Ekle)*
+- **Android APK (`v1.0.2`):** https://github.com/vholkys/devamsiz/releases/latest/download/Devamsiz.apk
+- **GitHub Deposu (Public):** https://github.com/vholkys/devamsiz
 
 ## Son eklenenler (Sıfır Kişisel Veri & Ücretsiz Dağıtım)
 

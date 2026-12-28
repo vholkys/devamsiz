@@ -17,6 +17,10 @@
 >   - **Gizlilik metinleri & OBS sorumluluk reddi:** `public/privacy.html`, `KvkkModal` ve `SettingsModal` yalnızca yerel çalışmayı ve kişisel veri toplanmadığını beyan eder.
 >   - **Yerel `.json` Yedekleme/Geri Yükleme:** `src/utils/backup.ts` + Ayarlar UI (web dosya indir/yükle, native Paylaş/Yapıştır) + iPhone Safari 7 gün ITP uyarısı.
 >   - **Ücretsiz Android APK:** `.github/workflows/android-apk.yml` (`v*` etiketinde veya manuel `$0` APK derleme + GitHub Release). `LICENSE` geliştirici adına güncellendi.
+> - **Canlı Yayın URL’leri (2026-12-28, maliyet: `$0`):**
+>   - **GitHub Deposu (Public):** `https://github.com/vholkys/devamsiz`
+>   - **Canlı PWA (iPhone & Web):** `https://devamsiz-gilt.vercel.app` (Vercel Hobby, `ssoProtection: false`, `EXPO_PUBLIC_CLOUD_SYNC_ENABLED=false`)
+>   - **Android APK (`v1.0.2`):** `https://github.com/vholkys/devamsiz/releases/latest/download/Devamsiz.apk` (GitHub Actions ücretsiz Linux derlemesi)
 > **Kesin kısıt (3. karar, en yüksek öncelik): Hiçbir ücret ödenmeyecek.** Apple App Store (yıllık $99) ve Google Play (bir kerelik $25) ücretli olduğu için şimdilik **hiçbir mağazaya çıkılmıyor**. Bu kısıtla çelişen her madde geçersizdir.
 
 ---
