@@ -15,7 +15,7 @@ import { useTheme } from '../context/ThemeContext';
 import { t } from '../i18n';
 import type { AbsenceUnit, Course } from '../types/models';
 
-const MAX_PRESETS = [4, 6, 8, 12, 14];
+const MAX_PRESETS = [2, 4, 6, 8, 12];
 const STEP_PRESETS = [1, 2, 3, 4];
 
 interface CourseFormModalProps {
